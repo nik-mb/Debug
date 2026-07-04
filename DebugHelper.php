@@ -47,8 +47,15 @@ class DebugHelper
         for ($i = 0; $i < $callerOffset; ++$i) {
             if (count($backtrace) > 1) array_shift($backtrace);
         }
-    [$self, $call] = $backtrace;
+// FIX start: avoid array warning
+//  [$self, $call] = $backtrace;
+    $self = $call = null;
 
+    if (is_array($backtrace)) {
+        $self = $backtrace[0] ?? null;
+        $call = $backtrace[1] ?? null;
+    }
+// FIX end        
         self::triggerDeprecationEvent(
             $backtrace,
             $alternative,
